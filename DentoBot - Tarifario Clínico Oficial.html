@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentoBot - Tarifario Clínico Oficial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #176da3;
+            --primary-light: #0f4f78;
+            --surface: #ffffff;
+            --bg-table-alt: #f8fbff;
+            --border-color: #d5e2ed;
+            --text-main: #163b5c;
+            --text-muted: #526d86;
+            --price-alert: #b42318;
+            --code-bg: #e5f3fa;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            background-color: #f5f8fc;
+            padding: 24px;
+            font-size: 12px;
+            line-height: 1.45;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 32px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .meta-tag {
+            background-color: #eff6ff;
+            color: var(--primary-light);
+            border: 1px solid #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .category-section {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .category-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .category-count {
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 8px;
+        }
+
+        tr { page-break-inside: avoid; }
+        thead { display: table-header-group; }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-size: 9.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+            padding: var(--space-2) var(--space-3);
+        }
+
+        th.text-right, td.text-right { text-align: right; }
+
+        td {
+            padding: var(--space-2) var(--space-3);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 10px;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) { background-color: var(--bg-table-alt); }
+
+        .code-badge {
+            font-family: ui-monospace, monospace;
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .price { font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; }
+        .price-alert { color: var(--price-alert); }
+        .note { color: var(--text-muted); font-size: 9px; }
+
+        .footer {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 8.5px;
+        }
+
+        @media print {
+            @page { size: A4; margin: 1.5cm 1cm; }
+            body { background-color: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .category-section { page-break-inside: avoid; margin-bottom: 16px; }
+            th, tbody tr:nth-child(even), .code-badge, .meta-tag {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>DentoBot <span aria-hidden="true">🦷⚡</span> <span>Tarifario Base Oficial</span></h1>
+            <p>Catálogo consolidado, auditado y depurado para el motor determinista de cotizaciones</p>
+        </div>
+        <div class="meta-tag">
+            <div>Mercado: Lima, Perú (PEN)</div>
+            <div>Versión: 1.1 Rectificada | 115 Procedimientos</div>
+        </div>
+    </div>
+
+    <!-- 1. ORTODONCIA -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>1. Ortodoncia & Ortopedia Maxilar</span>
+            <span class="category-count">28 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">CLI-ORT-01</span></td><td>Set de Diagnóstico con Rx Panorámico</td><td class="text-right price">S/ 180.00</td><td class="note">Estudio previo</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-02</span></td><td>Registro de Alineadores</td><td class="text-right price">S/ 180.00</td><td class="note">Escaneo / Modelos</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Metálicos Convencionales (Instalación)</td><td class="text-right price">S/ 800.00</td><td class="note">S/ 400 por arcada</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Estéticos Zafiro / Zirconio (Instalación)</td><td class="text-right price">S/ 1,500.00</td><td class="note">S/ 800 Sup / S/ 600 Inf</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Autoligables Metálicos (Instalación)</td><td class="text-right price">S/ 1,500.00</td><td class="note">S/ 1250 Sup / S/ 600 Inf</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Autoligables Estéticos (Instalación)</td><td class="text-right price">S/ 2,500.00</td><td class="note">Juego completo</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Combinados (Instalación)</td><td class="text-right price">S/ 1,200.00</td><td class="note">Estético sup + Metálico inf</td></tr>
+                <tr><td><span class="code-badge">D8030</span></td><td>Brackets Linguales (Instalación)</td><td class="text-right price">S/ 1,500.00</td><td class="note">Técnica lingual</td></tr>
+                <tr><td><span class="code-badge">D8040</span></td><td>Tratamiento Integral Alineadores Invisibles</td><td class="text-right price">S/ 6,000.00</td><td class="note">Costo Lab: S/ 2,800.00</td></tr>
+                <tr><td><span class="code-badge">D8040</span></td><td>Alineadores KeepSmiling - Inicial / Planificación</td><td class="text-right price">S/ 400.00</td><td class="note">Estudio inicial</td></tr>
+                <tr><td><span class="code-badge">D8040</span></td><td>Alineador Invisible (Unidad / Fase)</td><td class="text-right price">S/ 1,500.00</td><td class="note">Por férula de etapa</td></tr>
+                <tr><td><span class="code-badge">D8670</span></td><td>Control Mensual Ortodoncia / Brackets</td><td class="text-right price">S/ 180.00</td><td class="note">Cuota mensual estándar</td></tr>
+                <tr><td><span class="code-badge">D8670</span></td><td>Control de Alineadores Invisibles</td><td class="text-right price">S/ 380.00</td><td class="note">Evaluación periódica</td></tr>
+                <tr><td><span class="code-badge">D8670</span></td><td>Control de Marpe</td><td class="text-right price">S/ 180.00</td><td class="note">Control disyunción ósea</td></tr>
+                <tr><td><span class="code-badge">D8670</span></td><td>Control de Ortopedia / Hyrax / Funcional</td><td class="text-right price">S/ 100.00</td><td class="note">Ajuste de tornillo</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-03</span></td><td>Cambio de Ligas / Mantenimiento menor</td><td class="text-right price">S/ 50.00</td><td class="note">Por sesión</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-04</span></td><td>Repegado / Reposición Bracket Metálico</td><td class="text-right price">S/ 30.00</td><td class="note">Por unidad</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-05</span></td><td>Reposición Bracket Estético</td><td class="text-right price">S/ 39.00</td><td class="note">Por unidad</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-06</span></td><td>Topes de Resina / Bite Turbo</td><td class="text-right price">S/ 450.00</td><td class="note">Levantamiento de mordida</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-07</span></td><td>Striping Interproximal</td><td class="text-right price">S/ 400.00</td><td class="note">Desgaste interdental</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-08</span></td><td>Tracción de Canino / Botón de Tracción</td><td class="text-right price">S/ 480.00</td><td class="note">Quirúrgico + mecánica</td></tr>
+                <tr><td><span class="code-badge">D8680</span></td><td>Retiro de Brackets y Pulido</td><td class="text-right price">S/ 50.00</td><td class="note">Final de tratamiento</td></tr>
+                <tr><td><span class="code-badge">D8680</span></td><td>Contención Fija (Superior o Inferior)</td><td class="text-right price">S/ 480.00</td><td class="note">Alambre trenzado</td></tr>
+                <tr><td><span class="code-badge">D8680</span></td><td>Contención Removible (Superior o Inferior)</td><td class="text-right price">S/ 480.00</td><td class="note">Placa Essix / Hawley</td></tr>
+                <tr><td><span class="code-badge">D8220</span></td><td>Disyuntor Palatino MARPE</td><td class="text-right price">S/ 3,500.00</td><td class="note">Con microtornillos</td></tr>
+                <tr><td><span class="code-badge">D8220</span></td><td>Expansor Hyrax / Quad-Helix / Bihelix</td><td class="text-right price">S/ 450.00</td><td class="note">Aparatología fija</td></tr>
+                <tr><td><span class="code-badge">D8210</span></td><td>Botón de Nance / Arco Transpalatino (ATP)</td><td class="text-right price">S/ 450.00</td><td class="note">Anclaje ortodóncico</td></tr>
+                <tr><td><span class="code-badge">CLI-ORT-09</span></td><td>Microtornillo Ortodóncico Extraalveolar</td><td class="text-right price">S/ 450.00</td><td class="note">Por unidad colocada</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2. REHABILITACIÓN Y ESTÉTICA -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>2. Rehabilitación Oral y Estética Dental</span>
+            <span class="category-count">30 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">D2960</span></td><td>Carilla de Resina Compuesta Directa</td><td class="text-right price">S/ 650.00</td><td class="note">Estratificada en clínica</td></tr>
+                <tr><td><span class="code-badge">D2962</span></td><td>Carilla de Porcelana</td><td class="text-right price">S/ 1,000.00</td><td class="note">Por pieza</td></tr>
+                <tr><td><span class="code-badge">D2962</span></td><td>Carilla de Disilicato de Litio (E-Max)</td><td class="text-right price">S/ 1,200.00</td><td class="note">Alta estética</td></tr>
+                <tr><td><span class="code-badge">D2962</span></td><td>Carilla de Zirconio</td><td class="text-right price">S/ 950.00</td><td class="note">CAD/CAM</td></tr>
+                <tr><td><span class="code-badge">CLI-REH-01</span></td><td>Mantenimiento / Pulido de Carilla</td><td class="text-right price">S/ 150.00</td><td class="note">Por sesión</td></tr>
+                <tr><td><span class="code-badge">D2710</span></td><td>Diente Provisional Inmediato (Consultorio)</td><td class="text-right price">S/ 100.00</td><td class="note">Acrílico inmediato</td></tr>
+                <tr><td><span class="code-badge">D2710</span></td><td>Corona Provisoria Acrílica (Laboratorio)</td><td class="text-right price">S/ 180.00</td><td class="note">Lab: S/ 15.00</td></tr>
+                <tr><td><span class="code-badge">D2740</span></td><td>Corona Acrílica Termocurada</td><td class="text-right price">S/ 280.00</td><td class="note">Provisional de lab</td></tr>
+                <tr><td><span class="code-badge">D2750</span></td><td>Corona Metal-Porcelana</td><td class="text-right price">S/ 850.00</td><td class="note">Lab: S/ 100.00</td></tr>
+                <tr><td><span class="code-badge">D2740</span></td><td>Corona de Zirconio Monolítico</td><td class="text-right price">S/ 950.00</td><td class="note">CAD/CAM (Lab: S/ 250)</td></tr>
+                <tr><td><span class="code-badge">D2740</span></td><td>Corona E-Max (Disilicato de Litio)</td><td class="text-right price">S/ 1,000.00</td><td class="note">Lab: S/ 250.00</td></tr>
+                <tr><td><span class="code-badge">D2740</span></td><td>Corona In-Ceram Libre de Metal</td><td class="text-right price">S/ 1,500.00</td><td class="note">Cerámica pura</td></tr>
+                <tr><td><span class="code-badge">D6058</span></td><td>Corona sobre Implante (Zirconio / E-Max)</td><td class="text-right price">S/ 975.00</td><td class="note">Equiv. USD $300</td></tr>
+                <tr><td><span class="code-badge">D2920</span></td><td>Recementación de Corona o Puente</td><td class="text-right price">S/ 80.00</td><td class="note">Por unidad</td></tr>
+                <tr><td><span class="code-badge">CLI-REH-02</span></td><td>Retiro de Corona / Puente / Espigo</td><td class="text-right price">S/ 100.00</td><td class="note">Por pieza</td></tr>
+                <tr><td><span class="code-badge">D2610</span></td><td>Incrustación de Resina</td><td class="text-right price">S/ 450.00</td><td class="note">Inlay / Onlay resina</td></tr>
+                <tr><td><span class="code-badge">D2610</span></td><td>Incrustación de Cerómero</td><td class="text-right price">S/ 550.00</td><td class="note">Inlay / Onlay cerómero</td></tr>
+                <tr><td><span class="code-badge">D2610</span></td><td>Incrustación de Porcelana / E-Max</td><td class="text-right price">S/ 800.00</td><td class="note">Cerámica inyectada</td></tr>
+                <tr><td><span class="code-badge">D2610</span></td><td>Incrustación de Zirconio</td><td class="text-right price">S/ 1,200.00</td><td class="note">CAD/CAM</td></tr>
+                <tr><td><span class="code-badge">D2954</span></td><td>Perno de Fibra de Vidrio + Reconstrucción</td><td class="text-right price">S/ 250.00</td><td class="note">Poste radicular</td></tr>
+                <tr><td><span class="code-badge">D2952</span></td><td>Perno Colado Metálico</td><td class="text-right price">S/ 250.00</td><td class="note">Laboratorio</td></tr>
+                <tr><td><span class="code-badge">D5110</span></td><td>Prótesis Total (Superior o Inferior)</td><td class="text-right price price-alert">S/ 1,800.00</td><td class="note">Acrílica estándar</td></tr>
+                <tr><td><span class="code-badge">D5213</span></td><td>Prótesis Parcial Removible (PPR) Metálica</td><td class="text-right price">S/ 1,800.00</td><td class="note">Cromo-Cobalto</td></tr>
+                <tr><td><span class="code-badge">D5225</span></td><td>Prótesis Flexible / Deflex</td><td class="text-right price">S/ 1,600.00</td><td class="note">Sin metal visible</td></tr>
+                <tr><td><span class="code-badge">D6114</span></td><td>Prótesis Híbrida sobre Implantes (All-on-4)</td><td class="text-right price">S/ 13,000.00</td><td class="note">Titanio + PMMA</td></tr>
+                <tr><td><span class="code-badge">D5750</span></td><td>Rebasado de Prótesis Total / Parcial</td><td class="text-right price">S/ 650.00</td><td class="note">Ajuste basal</td></tr>
+                <tr><td><span class="code-badge">CLI-REH-03</span></td><td>Mock-up / Diseño de Sonrisa</td><td class="text-right price">S/ 350.00</td><td class="note">Encerado + prueba</td></tr>
+                <tr><td><span class="code-badge">D9972</span></td><td>Blanqueamiento Dental Casero (Férulas)</td><td class="text-right price">S/ 450.00</td><td class="note">Peróxido carbamida</td></tr>
+                <tr><td><span class="code-badge">D9973</span></td><td>Blanqueamiento Dental en Consultorio</td><td class="text-right price">S/ 600.00</td><td class="note">Láser / LED</td></tr>
+                <tr><td><span class="code-badge">D9510</span></td><td>Blanqueamiento Intracanal (Diente No Vital)</td><td class="text-right price">S/ 350.00</td><td class="note">Post-endodoncia</td></tr>
+                <tr><td><span class="code-badge">D9944</span></td><td>Placa Miorrelajante / Férula de Descarga</td><td class="text-right price">S/ 450.00</td><td class="note">Bruxismo / ATM</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 3. CIRUGÍA E IMPLANTES -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>3. Cirugía Bucal e Implantología</span>
+            <span class="category-count">24 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">D7140</span></td><td>Exodoncia Simple (Pieza Permanente)</td><td class="text-right price">S/ 100.00</td><td class="note">Erupción normal</td></tr>
+                <tr><td><span class="code-badge">D7111</span></td><td>Exodoncia Simple (Pieza Decidua / Niños)</td><td class="text-right price">S/ 100.00</td><td class="note">Diente temporal</td></tr>
+                <tr><td><span class="code-badge">D7140</span></td><td>Exodoncia de Remanente Radicular</td><td class="text-right price">S/ 150.00</td><td class="note">Raíz fracturada</td></tr>
+                <tr><td><span class="code-badge">D7210</span></td><td>Exodoncia Compleja con Colgajo</td><td class="text-right price">S/ 280.00</td><td class="note">Odontosección / hueso</td></tr>
+                <tr><td><span class="code-badge">E7251</span></td><td>Exodoncia Tercera Molar Simple</td><td class="text-right price">S/ 380.00</td><td class="note">Muela juicio erupcionada</td></tr>
+                <tr><td><span class="code-badge">D7220</span></td><td>Exodoncia Tercera Molar Semi-Impactada</td><td class="text-right price">S/ 480.00</td><td class="note">Retención parcial</td></tr>
+                <tr><td><span class="code-badge">D7240</span></td><td>Exodoncia Tercera Molar Impactada</td><td class="text-right price">S/ 480.00</td><td class="note">Retención ósea total</td></tr>
+                <tr><td><span class="code-badge">D7241</span></td><td>Exodoncia Canino Retenido / Diente Ectópico</td><td class="text-right price">S/ 750.00</td><td class="note">Canino / premolar fuera arco</td></tr>
+                <tr><td><span class="code-badge">D7241</span></td><td>Extracción de Mesiodens / Supernumerario</td><td class="text-right price">S/ 750.00</td><td class="note">Diente supernumerario</td></tr>
+                <tr><td><span class="code-badge">D6100</span></td><td>Explantación / Retiro Implante Fallido</td><td class="text-right price">S/ 500.00</td><td class="note">Quirúrgico</td></tr>
+                <tr><td><span class="code-badge">D6010</span></td><td>Implante Dental de Titanio (Quirúrgico)</td><td class="text-right price">S/ 2,000.00</td><td class="note">Tornillo intraóseo</td></tr>
+                <tr><td><span class="code-badge">D7953</span></td><td>Injerto de Hueso Particulado (ROG)</td><td class="text-right price">S/ 1,380.00</td><td class="note">Regeneración ósea</td></tr>
+                <tr><td><span class="code-badge">D7953</span></td><td>Injerto Hueso + Membrana Colágeno</td><td class="text-right price">S/ 2,250.00</td><td class="note">ROG completa</td></tr>
+                <tr><td><span class="code-badge">D7951</span></td><td>Levantamiento de Seno Maxilar (Sinus Lift)</td><td class="text-right price">S/ 850.00</td><td class="note">Acceso lateral / coronal</td></tr>
+                <tr><td><span class="code-badge">D4273</span></td><td>Injerto Encía Libre / Tejido Conectivo</td><td class="text-right price">S/ 950.00</td><td class="note">Autoinjerto palatino</td></tr>
+                <tr><td><span class="code-badge">D7960</span></td><td>Frenectomía (Labial o Lingual)</td><td class="text-right price">S/ 480.00</td><td class="note">Corrección de frenillo</td></tr>
+                <tr><td><span class="code-badge">D7511</span></td><td>Incisión y Drenaje de Absceso</td><td class="text-right price">S/ 80.00</td><td class="note">Con sutura</td></tr>
+                <tr><td><span class="code-badge">D7970</span></td><td>Operculectomía Pericoronaria</td><td class="text-right price">S/ 100.00</td><td class="note">Alivio pericoronaritis</td></tr>
+                <tr><td><span class="code-badge">D7285</span></td><td>Excisión Quirúrgica de Mucocele</td><td class="text-right price">S/ 580.00</td><td class="note">Extirpación patología labial</td></tr>
+                <tr><td><span class="code-badge">D7285</span></td><td>Biopsia Excisional / Enucleación Quiste</td><td class="text-right price">S/ 600.00</td><td class="note">Incluye informe patológico</td></tr>
+                <tr><td><span class="code-badge">D7450</span></td><td>Extirpación de Odontoma Compuesto</td><td class="text-right price">S/ 700.00</td><td class="note">Tumor benigno</td></tr>
+                <tr><td><span class="code-badge">D3410</span></td><td>Apicectomía con Obturación Retrógrada</td><td class="text-right price">S/ 680.00</td><td class="note">MTA periapical</td></tr>
+                <tr><td><span class="code-badge">D9110</span></td><td>Tratamiento de Alveolitis / Lavado Exodoncia</td><td class="text-right price">S/ 50.00</td><td class="note">Curación postoperatoria</td></tr>
+                <tr><td><span class="code-badge">D7941</span></td><td>Cirugía Ortognática Mandibular</td><td class="text-right price">S/ 7,000.00</td><td class="note">Procedimiento mayor</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4. ENDODONCIA -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>4. Endodoncia</span>
+            <span class="category-count">8 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">D3310</span></td><td>Endodoncia Pieza Anterior (con 3 Rx)</td><td class="text-right price">S/ 480.00</td><td class="note">Unirradicular</td></tr>
+                <tr><td><span class="code-badge">D3320</span></td><td>Endodoncia Pieza Premolar (con 3 Rx)</td><td class="text-right price">S/ 480.00</td><td class="note">Birradicular</td></tr>
+                <tr><td><span class="code-badge">D3330</span></td><td>Endodoncia Pieza Molar (con 3 Rx)</td><td class="text-right price">S/ 480.00</td><td class="note">Multirradicular</td></tr>
+                <tr><td><span class="code-badge">D3348</span></td><td>Endodoncia con Infección / Fístula</td><td class="text-right price">S/ 480.00</td><td class="note">Medicación intermedia</td></tr>
+                <tr><td><span class="code-badge">D3346</span></td><td>Retratamiento de Endodoncia</td><td class="text-right price">S/ 520.00</td><td class="note">Desobturación total</td></tr>
+                <tr><td><span class="code-badge">D3220</span></td><td>Pulpectomía (Diente Deciduo / Urgencia)</td><td class="text-right price">S/ 420.00</td><td class="note">Extirpación pulpar</td></tr>
+                <tr><td><span class="code-badge">D3230</span></td><td>Pulpotomía Infantil</td><td class="text-right price">S/ 420.00</td><td class="note">Cámara pulpar</td></tr>
+                <tr><td><span class="code-badge">CLI-END-01</span></td><td>Prueba de Vitalidad Térmica (Endofrost)</td><td class="text-right price">S/ 50.00</td><td class="note">Diagnóstico periapical</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5. PERIODONCIA -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>5. Periodoncia</span>
+            <span class="category-count">12 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">D1110</span></td><td>Profilaxis Dental Completa</td><td class="text-right price">S/ 90.00</td><td class="note">Limpieza y pulido</td></tr>
+                <tr><td><span class="code-badge">E1311</span></td><td>Destartraje por Ultrasonido (Cavitrón)</td><td class="text-right price">S/ 90.00</td><td class="note">Eliminación de sarro</td></tr>
+                <tr><td><span class="code-badge">E4130</span></td><td>Curetaje Subgingival por Pieza</td><td class="text-right price">S/ 150.00</td><td class="note">Raspado cerrado</td></tr>
+                <tr><td><span class="code-badge">D4341</span></td><td>Raspaje y Alisado Radicular (por Cuadrante)</td><td class="text-right price">S/ 250.00</td><td class="note">Tratamiento profundo</td></tr>
+                <tr><td><span class="code-badge">D4342</span></td><td>Raspaje y Alisado Radicular (por Sextante)</td><td class="text-right price">S/ 200.00</td><td class="note">Zona localizada</td></tr>
+                <tr><td><span class="code-badge">D4240</span></td><td>Raspado Periodontal a Colgajo / Óseo Abierto</td><td class="text-right price">S/ 800.00</td><td class="note">Cirugía periodontal</td></tr>
+                <tr><td><span class="code-badge">D4211</span></td><td>Gingivectomía / Gingivoplastia por Pieza</td><td class="text-right price">S/ 100.00</td><td class="note">Recorte de encía</td></tr>
+                <tr><td><span class="code-badge">D4210</span></td><td>Gingivoplastia por Cuadrante</td><td class="text-right price">S/ 300.00</td><td class="note">Armonización gingival</td></tr>
+                <tr><td><span class="code-badge">D4249</span></td><td>Alargamiento de Corona Clínica</td><td class="text-right price">S/ 150.00</td><td class="note">Gingivectomía + hueso</td></tr>
+                <tr><td><span class="code-badge">D4270</span></td><td>Cirugía por Retracción Gingival por Pieza</td><td class="text-right price">S/ 450.00</td><td class="note">Cubrimiento radicular</td></tr>
+                <tr><td><span class="code-badge">D4240</span></td><td>Remodelado Gingival con Colgajo por Pieza</td><td class="text-right price">S/ 150.00</td><td class="note">Colgajo abierto</td></tr>
+                <tr><td><span class="code-badge">CLI-PER-01</span></td><td>Peeling Gingival (Despigmentación)</td><td class="text-right price">S/ 200.00</td><td class="note">Estética periodontal</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 6. OPERATORIA -->
+    <div class="category-section">
+        <div class="category-title">
+            <span>6. Operatoria y Dentistería Restauradora</span>
+            <span class="category-count">13 Procedimientos</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 14%;">Cód. CDT</th>
+                    <th scope="col" style="width: 44%;">Procedimiento</th>
+                    <th scope="col" style="width: 18%;" class="text-right">Precio Base</th>
+                    <th scope="col" style="width: 24%;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="code-badge">D2391</span></td><td>Resina Simple (1 Superficie)</td><td class="text-right price">S/ 100.00</td><td class="note">Oclusal / Vestibular</td></tr>
+                <tr><td><span class="code-badge">D2392</span></td><td>Resina Compuesta (2 Superficies)</td><td class="text-right price">S/ 150.00</td><td class="note">Mesio / Disto-oclusal</td></tr>
+                <tr><td><span class="code-badge">D2393</span></td><td>Resina Compleja (3 o más Superficies)</td><td class="text-right price">S/ 200.00</td><td class="note">Reconstrucción amplia</td></tr>
+                <tr><td><span class="code-badge">D2330</span></td><td>Resina Estética Sector Anterior</td><td class="text-right price">S/ 200.00</td><td class="note">Alta estética</td></tr>
+                <tr><td><span class="code-badge">D2335</span></td><td>Resina Estética Cierre Diastemas</td><td class="text-right price">S/ 250.00</td><td class="note">Por espacio interdental</td></tr>
+                <tr><td><span class="code-badge">D2390</span></td><td>Resina Fluida / Microcavidad</td><td class="text-right price">S/ 69.00</td><td class="note">Mínima invasión</td></tr>
+                <tr><td><span class="code-badge">D2950</span></td><td>Reconstrucción de Muñón con Resina</td><td class="text-right price">S/ 180.00</td><td class="note">Pre-corona</td></tr>
+                <tr><td><span class="code-badge">D3110</span></td><td>Recubrimiento Pulpar Directo / Indirecto</td><td class="text-right price">S/ 80.00</td><td class="note">Protección pulpar</td></tr>
+                <tr><td><span class="code-badge">D2999</span></td><td>Base Cavitaria Ionómero de Vidrio</td><td class="text-right price">S/ 80.00</td><td class="note">Forro cavitario</td></tr>
+                <tr><td><span class="code-badge">D1354</span></td><td>Flúor Diamino de Plata (SDF)</td><td class="text-right price">S/ 320.00</td><td class="note">Cariostático no invasivo</td></tr>
+                <tr><td><span class="code-badge">D9970</span></td><td>Microabrasión del Esmalte Dental</td><td class="text-right price">S/ 150.00</td><td class="note">Manchas de esmalte</td></tr>
+                <tr><td><span class="code-badge">D9951</span></td><td>Desgaste Selectivo / Pulido Resina</td><td class="text-right price">S/ 50.00</td><td class="note">Ajuste de mordida</td></tr>
+                <tr><td><span class="code-badge">E4320</span></td><td>Ferulización Dental con Resina</td><td class="text-right price">S/ 100.00</td><td class="note">Por pieza / trauma</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <div>DentoBot — Motor Determinista de Cotización Odontológica</div>
+        <div>Uso exclusivo para validación interna — Confidencial</div>
+    </div>
+</div>
+
+</body>
+</html>

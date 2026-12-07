@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>Mi panel DentoBot</title>
+  <link rel="stylesheet" href="/styles.css?v=__DENTOBOT_ASSET_VERSION__" />
+  <script src="/config.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <main id="main-content" class="shell">
+    <section class="app-header" aria-labelledby="app-title">
+      <div>
+        <p class="eyebrow">DentoBot</p>
+        <h1 id="app-title">Mi panel</h1>
+        <p id="welcome" class="muted">Envía los tratamientos indicados después de tu consulta y recibe tu cotización.</p>
+      </div>
+      <img class="app-logo" src="/dentobot-logo.jpg?v=__DENTOBOT_ASSET_VERSION__" alt="DentoBot" width="56" height="56" decoding="async" />
+    </section>
+
+    <nav class="tabs" aria-label="Secciones del panel">
+      <button class="tab active" data-view="catalogo" aria-current="page">Lista de precios</button>
+      <button class="tab" data-view="cotizaciones" aria-current="false">Cotizaciones</button>
+      <button class="tab" data-view="reportes" aria-current="false">Reportes</button>
+      <button class="tab" data-view="perfil" aria-current="false">Perfil</button>
+      <button class="tab" data-view="suscripcion" aria-current="false">Planes</button>
+    </nav>
+
+    <nav class="mobile-bottom-nav" aria-label="Navegación móvil del panel">
+      <button class="tab mobile-tab active" data-view="catalogo" aria-current="page">Precios</button>
+      <button class="tab mobile-tab" data-view="cotizaciones" aria-current="false">Cotizaciones</button>
+      <button class="tab mobile-tab" data-view="reportes" aria-current="false">Reportes</button>
+      <button class="tab mobile-tab" data-view="perfil" aria-current="false">Perfil</button>
+      <button class="tab mobile-tab" data-view="suscripcion" aria-current="false">Planes</button>
+    </nav>
+
+    <section id="catalogo" class="view active-view" aria-labelledby="catalogo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Lista de precios profesional</p>
+          <h2 id="catalogo-title">Gestiona tus tratamientos</h2>
+          <p class="catalog-description">Para crear una cotización, vuelve al chat y envía los tratamientos que ya indicaste después de la consulta. Aquí puedes personalizar precios y agregar tratamientos propios.</p>
+        </div>
+        <span class="sr-only" id="connection-status" aria-live="polite">Vista de demostración</span>
+      </div>
+      <div class="catalog-metrics" aria-label="Resumen del catálogo">
+        <span class="status-pill" id="official-services-count">Servicios del catálogo: —</span>
+        <span class="status-pill" id="custom-services-count">Servicios personalizados: —</span>
+      </div>
+      <div id="catalog-notice" class="catalog-feedback" role="alert" aria-live="assertive" hidden></div>
+      <div id="catalog-operational-content" hidden>
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Buscar servicio</span>
+            <input id="service-search" type="search" placeholder="Buscar tratamiento…" autocomplete="off" />
+          </label>
+            <select id="category-filter" aria-label="Filtrar por especialidad">
+              <option value="all">Todas las especialidades</option>
+            </select>
+        </div>
+        <button id="new-catalog-service" class="secondary-button catalog-create-button" type="button">+ Agregar tratamiento</button>
+        <form id="catalog-form" class="catalog-form" hidden>
+          <div class="form-heading">
+            <div>
+              <p class="eyebrow">Catálogo privado</p>
+              <h3 id="catalog-form-title">Nuevo procedimiento</h3>
+            </div>
+            <button id="catalog-form-cancel" class="cancel-button" type="button" aria-label="Cerrar formulario">×</button>
+          </div>
+          <input id="catalog-edit-id" type="hidden" />
+          <label for="catalog-name">Nombre del procedimiento<input id="catalog-name" name="nombre_servicio" maxlength="160" required autocomplete="off" /></label>
+          <label for="catalog-category">Especialidad<select id="catalog-category" name="categoria" required></select></label>
+          <label for="catalog-price">Precio<input id="catalog-price" name="precio" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required /></label>
+          <label for="catalog-description">Descripción (opcional)<textarea id="catalog-description" name="descripcion_comercial" maxlength="240" rows="3"></textarea></label>
+          <p id="catalog-form-error" class="field-error-text" role="alert" aria-live="polite"></p>
+          <button id="catalog-form-submit" class="primary-button" type="submit">Guardar procedimiento</button>
+        </form>
+        <div class="table-card" role="table" aria-label="Lista de precios de tratamientos">
+          <div class="table-row table-header" role="row">
+            <span role="columnheader">Servicio</span><span role="columnheader">Especialidad</span><span role="columnheader">Precio</span><span role="columnheader"><span class="sr-only">Acciones</span></span></div>
+          <div id="service-results-count" class="sr-only" aria-live="polite"></div>
+          <div id="service-list" role="rowgroup"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suscripcion" class="view" aria-labelledby="suscripcion-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Acceso prepago</p>
+          <h2 id="suscripcion-title">Planes de acceso</h2>
+        </div>
+      </div>
+      <div id="payment-notice" class="notice" role="status" aria-live="polite"><span class="notice-icon"
+          aria-hidden="true">i</span>
+        <p>Cargando configuración de pago…</p>
+      </div>
+      <div class="payment-card">
+        <p class="payment-copy">Pago único. Sin cobros automáticos. El acceso se extiende por el período elegido y la
+          renovación es manual.</p>
+        <div id="payment-plans" class="payment-plans" role="radiogroup" aria-label="Planes de acceso"></div>
+        <div class="payment-actions">
+          <button id="checkout-pro-button" class="primary-button" type="button" disabled>Pagar con Mercado Pago</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizaciones" class="view" aria-labelledby="cotizaciones-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Historial</p>
+          <h2 id="cotizaciones-title">Cotizaciones</h2>
+        </div>
+      </div>
+      <div id="quotation-list" class="quotation-list" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">▣</div>
+          <h3>Tus cotizaciones aparecerán aquí</h3>
+          <p>Continúa usando el bot de Telegram para generar cotizaciones por texto o nota de voz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reportes" class="view" aria-labelledby="reportes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seguimiento</p>
+          <h2 id="reportes-title">Reportes</h2>
+        </div>
+      </div>
+      <div class="report-filters" aria-label="Filtros del reporte">
+        <label>Desde<input id="report-from" type="date" /></label>
+        <label>Hasta<input id="report-to" type="date" /></label>
+        <button id="report-apply" class="secondary-button" type="button">Aplicar filtros</button>
+      </div>
+      <div id="report-notice" class="notice" role="status" aria-live="polite"><span class="notice-icon"
+          aria-hidden="true">i</span>
+        <p>Cargando el reporte del mes…</p>
+      </div>
+      <div id="report-summary" class="report-summary"></div>
+      <div id="report-comparison" class="report-card report-comparison"></div>
+      <div class="report-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Demanda</p>
+            <h3>Tratamientos más solicitados</h3>
+          </div>
+        </div>
+        <div id="top-services" class="top-services"></div>
+      </div>
+    </section>
+
+    <section id="perfil" class="view" aria-labelledby="perfil-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Configuración</p>
+          <h2 id="perfil-title">Perfil profesional</h2>
+        </div>
+      </div>
+      <form id="profile-form" class="profile-card profile-form">
+        <label for="profile-clinic">Nombre del consultorio<input id="profile-clinic" name="clinica" autocomplete="organization" maxlength="160" placeholder="Consultorio Dental" /></label>
+        <label for="profile-phone">Teléfono<input id="profile-phone" name="telefono_display" type="tel" autocomplete="tel" inputmode="tel" maxlength="160" placeholder="999 999 999" /></label>
+        <label for="profile-address">Dirección<input id="profile-address" name="direccion" autocomplete="street-address" maxlength="160" placeholder="Av. Principal 123" /></label>
+        <label>Ciudad<select name="ciudad" id="profile-city" autocomplete="address-level2" required></select></label>
+        <label>Distrito<select name="distrito" id="profile-district" required disabled></select></label>
+        <section class="profile-section-card profile-logo-section" aria-labelledby="profile-logo-label">
+          <div class="profile-logo-field">
+          <span id="profile-logo-label" class="field-label">Logo del consultorio</span>
+          <div class="file-picker-control">
+            <input id="profile-logo" type="file" accept="image/jpeg,image/png,image/webp"
+              aria-labelledby="profile-logo-label profile-logo-name" />
+            <label for="profile-logo" class="file-picker-button">Seleccionar archivo</label>
+            <span id="profile-logo-name" class="file-picker-name" aria-live="polite">Ningún archivo seleccionado</span>
+          </div>
+          </div>
+          <div class="logo-preview-wrap"><img id="logo-preview" class="logo-preview" width="80" height="80" alt="Vista previa del logo" hidden />
+            <p id="logo-notice" class="form-notice" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="profile-section-card palette-section" aria-labelledby="palette-label">
+          <div class="palette-field">
+          <span id="palette-label" class="field-label">Paleta de la cotización PDF</span>
+          <p class="field-help">Solo cambia el estilo del PDF; la Mini App mantiene la identidad DentoBot.</p>
+          <select name="paleta_color" id="palette-select" class="sr-only">
+            <option value="verde-esmeralda">Verde esmeralda</option>
+            <option value="azul-profesional">Azul profesional</option>
+            <option value="azul-marino">Azul marino</option>
+            <option value="terracota">Terracota cálida</option>
+          </select>
+          <div id="palette-options" class="palette-options" role="radiogroup"
+            aria-label="Selecciona una paleta de color">
+            <button type="button" class="palette-option" data-palette="verde-esmeralda" aria-pressed="false"><span
+                class="palette-swatch swatch-verde" aria-hidden="true"></span><span>Verde esmeralda</span></button>
+            <button type="button" class="palette-option" data-palette="azul-profesional" aria-pressed="false"><span
+                class="palette-swatch swatch-azul" aria-hidden="true"></span><span>Azul profesional</span></button>
+            <button type="button" class="palette-option" data-palette="azul-marino" aria-pressed="false"><span
+                class="palette-swatch swatch-marino" aria-hidden="true"></span><span>Azul marino</span></button>
+            <button type="button" class="palette-option" data-palette="terracota" aria-pressed="false"><span
+                class="palette-swatch swatch-terracota" aria-hidden="true"></span><span>Terracota cálida</span></button>
+          </div>
+          </div>
+        </section>
+        <label for="profile-currency">Moneda<select id="profile-currency" name="moneda">
+            <option value="PEN">PEN — Sol peruano</option>
+            <option value="USD">USD — Dólar</option>
+            <option value="EUR">EUR — Euro</option>
+          </select></label>
+        <button class="save-button profile-save" type="submit">Guardar perfil</button>
+        <p id="profile-notice" class="form-notice" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer><span>DentoBot</span><span>Tu información se gestiona de forma privada.</span></footer>
+  </main>
+  <script>
+    (() => {
+      window.addEventListener('error', (event) => {
+        const notice = document.querySelector('#catalog-notice');
+        if (notice && event.message) {
+          notice.className = 'catalog-feedback catalog-feedback-error';
+          notice.textContent = 'No se pudo cargar el panel. Ábrelo nuevamente desde Telegram.';
+          notice.hidden = false;
+        }
+      });
+    })();
+  </script>
+  <script type="module" src="/app.js?v=__DENTOBOT_ASSET_VERSION__"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+# Dependencias
+node_modules/
+.deno_plugins/
+.deno-cache-task/
+vendor/
+
+# Entorno y Secretos
+.env
+.env.local
+.env.*.local
+*.key.json
+*.pem
+serviceAccountKey.json
+
+# Compilación y Salidas
+dist/
+out/
+.build/
+public/config.js
+admin/public/config.js
+*.tsbuildinfo
+
+# Logs y Debugging
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Supabase Local
+.supabase/local/
+supabase/.temp/
+supabase/.branches/
+
+# IDEs y Sistema Operativo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*.local
+
+# Evidencia y archivos locales de trabajo
+.codex-remote-attachments/
+Costo/
+output/
+test_output.pdf
+353865332_746738230791549_4207875005334482706_n.jpg
+
+# Audios y documentos de auditoría locales
+*.ogg
+*Auditoría*.html
+*Auditoría*.pdf
+*Póker de Ases*.pdf
+auditoria_*.md
+auditoria_tecnica_claude
+auditoria_tecnica_sre_clau
+UX_UI_AUDIT_*.md
+*ux-audit*.md

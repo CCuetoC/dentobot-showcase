@@ -1,0 +1,45 @@
+name: Verify Supabase migrations from zero
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - ".github/workflows/verify-supabase-migrations.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - ".github/workflows/verify-supabase-migrations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 2.40.7
+
+      - name: Start disposable database stack
+        run: supabase start --exclude realtime,storage-api,logflare,vector --ignore-health-check
+
+      - name: Replay migrations from zero
+        run: supabase db reset --local --no-seed
+
+      - name: Lint local schema
+        run: supabase db lint --local --schema public --fail-on error
+
+      - name: Stop disposable database stack
+        if: always()
+        run: supabase stop --no-backup

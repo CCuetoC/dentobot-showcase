@@ -1,0 +1,13 @@
+{
+  "buildCommand": "node generate_config.mjs",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin", "destination": "/" },
+    { "source": "/admin/", "destination": "/" },
+    { "source": "/center", "destination": "/" },
+    { "source": "/center/", "destination": "/" },
+    { "source": "/dentist", "destination": "/" },
+    { "source": "/dentist/", "destination": "/" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.ns"]
+  },
+  "imports": {
+    "grammy": "https://esm.sh/grammy@1.35.0",
+    "grammy/": "https://esm.sh/grammy@1.35.0/",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.49.1",
+    "pdf-lib": "https://esm.sh/pdf-lib@1.17.1"
+  }
+}

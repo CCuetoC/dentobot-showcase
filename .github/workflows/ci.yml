@@ -1,0 +1,59 @@
+name: DentoBot checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deno-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.5.0
+
+      - name: Run tests
+        run: deno test --allow-env --allow-net tests/
+
+      - name: Check Telegram bot
+        run: deno check --config supabase/functions/telegram-bot/deno.json --lock supabase/functions/telegram-bot/deno.lock --frozen=true supabase/functions/telegram-bot/index.ts
+
+      - name: Check Mini App API
+        run: deno check --reload supabase/functions/mini-app-api/index.ts
+
+      - name: Check Mercado Pago webhook
+        run: deno check --reload supabase/functions/mercadopago-webhook/index.ts
+
+      - name: Check admin metrics function
+        run: deno check --reload supabase/functions/admin-metrics/index.ts
+
+      - name: Check OpenAI usage synchronizer
+        run: deno check --reload scripts/sync_openai_usage.ts
+
+      - name: Check tenant export utility
+        run: deno check --reload scripts/export_tenant_data.ts
+
+      - name: Check frontend entry points
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check public/app.js
+          node --check public/request.js
+          node --check public/date-utils.js
+          node --check public/money.js
+          node --check admin/public/app.js
+          node --check admin/generate_config.mjs
+
+      - name: Check formatting of maintained test and utility files
+        shell: bash
+        run: deno fmt --check tests/telegram_webhook_http.test.ts tests/audio_limits.test.ts tests/report_pagination.test.ts tests/admin_metrics_sync_status.test.ts supabase/functions/telegram-bot/utils/telegram-webhook.ts supabase/functions/telegram-bot/utils/audio-limits.ts supabase/functions/admin-metrics/sync-status.ts supabase/functions/mini-app-api/report-pagination.ts tests/money.test.ts tests/date_utils.test.ts tests/operational_rate_limit.test.ts supabase/functions/_shared/operational-rate-limit.ts scripts/export_tenant_data.ts scripts/deploy_supabase.ts public/money.js public/request.js public/date-utils.js

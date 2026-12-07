@@ -1,0 +1,21 @@
+project_id = "dentobot-showcase"
+
+# Telegram y Mercado Pago no envían un JWT de Supabase.
+# Cada función valida su propia autenticación dentro del código.
+[functions.telegram-bot]
+verify_jwt = false
+
+[functions.mini-app-api]
+verify_jwt = false
+
+[functions.mercadopago-webhook]
+verify_jwt = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets.dentist-logos]
+public = false
+file_size_limit = "512KiB"
+allowed_mime_types = ["image/jpeg", "image/png", "image/webp"]

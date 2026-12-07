@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>DentoBot · Panel administrativo</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <main id="main-content" class="shell">
+      <section id="login-view" class="auth-card" aria-labelledby="login-title">
+        <div class="brand-mark" aria-hidden="true">DB</div>
+        <p class="eyebrow">DENTOBOT · ADMINISTRACIÓN</p>
+        <h1 id="login-title">Panel de métricas</h1>
+        <p class="intro">
+          Consulta el estado comercial y operativo de la plataforma. El panel
+          muestra datos agregados y no incluye información clínica.
+        </p>
+        <nav class="area-nav" aria-label="Áreas del dashboard">
+          <a class="area-link" href="/admin" data-area-link="admin">Administración</a>
+          <a class="area-link" href="/center" data-area-link="center">Centros</a>
+          <a class="area-link" href="/dentist" data-area-link="dentist">Dentistas</a>
+        </nav>
+        <button id="google-login" class="primary-button" type="button">
+          Continuar con Google
+        </button>
+        <p id="login-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="area-placeholder" class="auth-card route-placeholder" hidden aria-labelledby="area-title">
+        <div class="brand-mark" aria-hidden="true">DB</div>
+        <p id="area-eyebrow" class="eyebrow"></p>
+        <h1 id="area-title"></h1>
+        <p id="area-description" class="intro"></p>
+        <p class="route-status" role="status">Esta área forma parte de la arquitectura del dashboard y se habilitará en una fase posterior.</p>
+        <nav class="area-nav" aria-label="Áreas del dashboard">
+          <a class="area-link" href="/admin" data-area-link="admin">Administración</a>
+          <a class="area-link" href="/center" data-area-link="center">Centros</a>
+          <a class="area-link" href="/dentist" data-area-link="dentist">Dentistas</a>
+        </nav>
+      </section>
+
+      <section id="dashboard-view" class="dashboard" hidden aria-labelledby="dashboard-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">DENTOBOT · ADMINISTRACIÓN</p>
+            <h1 id="dashboard-title">Métricas del negocio</h1>
+          </div>
+          <div class="account-actions">
+            <span id="account-email" class="account-email"></span>
+            <button id="logout" class="text-button" type="button">Cerrar sesión</button>
+          </div>
+        </header>
+
+        <section class="toolbar" aria-label="Filtros de métricas">
+          <div class="date-field">
+            <label for="from-date">Desde</label>
+            <input id="from-date" type="date" />
+          </div>
+          <div class="date-field">
+            <label for="to-date">Hasta</label>
+            <input id="to-date" type="date" />
+          </div>
+          <button id="refresh" class="primary-button compact" type="button">Actualizar</button>
+        </section>
+
+        <p id="dashboard-status" class="status" role="status" aria-live="polite"></p>
+
+        <section aria-labelledby="summary-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RESUMEN</p>
+              <h2 id="summary-title">Actividad del período</h2>
+            </div>
+            <span id="period-label" class="period-label"></span>
+          </div>
+          <div id="summary-cards" class="summary-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="users-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DESGLOSE POR TENANT</p>
+              <h2 id="users-title">Usuarios y consultorios</h2>
+            </div>
+            <p class="section-note">Preparado para añadir centros dentales como dimensión separada.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Métricas comerciales y de uso por usuario</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Usuario / consultorio</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Cotizaciones</th>
+                  <th scope="col">Ingresos PEN</th>
+                  <th scope="col">Uso de IA</th>
+                  <th scope="col">Centro dental</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="detail-grid" aria-label="Métricas operativas">
+          <article class="panel detail-card">
+            <p class="eyebrow">PAGOS</p>
+            <h2>Conversión y cobros</h2>
+            <dl id="payments-detail" class="metric-list"></dl>
+          </article>
+          <article class="panel detail-card">
+            <p class="eyebrow">IA</p>
+            <h2>Consumo y costo real de IA</h2>
+            <dl id="ai-detail" class="metric-list"></dl>
+          </article>
+          <article class="panel detail-card">
+            <p class="eyebrow">OPERACIÓN</p>
+            <h2>Salud del sistema</h2>
+            <dl id="ops-detail" class="metric-list"></dl>
+          </article>
+        </section>
+
+        <footer class="footer-note">
+          <span>El costo de IA es el importe reportado por OpenAI Costs API; no se calcula con tokens.</span>
+          <span>Zona horaria: America/Lima</span>
+        </footer>
+      </section>
+    </main>
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
